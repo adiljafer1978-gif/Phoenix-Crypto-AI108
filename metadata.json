@@ -1,0 +1,6 @@
+{
+  "name": "Phoenix Crypto AI",
+  "description": "Standalone Binance Spot Long analytical platform separating a deterministic core3-v1 indicator engine from an isolated AI audit gateway, with backtesting, paper trading, parity comparison, and n8n webhook contracts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

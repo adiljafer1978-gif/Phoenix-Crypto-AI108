@@ -1,0 +1,144 @@
+{
+  "settings": {
+    "minQuoteVolume24hUsdt": 5000000,
+    "maxSpreadPct": 0.25,
+    "selectedSymbols": [
+      "BTCUSDT",
+      "ETHUSDT",
+      "SOLUSDT",
+      "BNBUSDT",
+      "XRPUSDT",
+      "ADAUSDT",
+      "AVAXUSDT",
+      "DOGEUSDT",
+      "LINKUSDT",
+      "DOTUSDT",
+      "APTUSDT",
+      "ARBUSDT",
+      "OPUSDT",
+      "NEARUSDT",
+      "SUIUSDT",
+      "ATOMUSDT",
+      "LTCUSDT",
+      "UNIUSDT"
+    ],
+    "webhookTargetUrl": "http://127.0.0.1:5678/webhook/phoenix-events",
+    "emaCrossoverRecencyCandles": 5,
+    "aPlusPolicy": "KEEP_A_PLUS",
+    "risk": {
+      "virtualCapitalUsdt": 10000,
+      "riskPerTradePct": 1,
+      "maxTotalOpenRiskPct": 5,
+      "maxSingleSymbolExposurePct": 20,
+      "stopLossPct": 2.5,
+      "takeProfitPct": 5,
+      "trailingStopPct": 1.5,
+      "feeRatePct": 0.1,
+      "slippagePct": 0.05
+    }
+  },
+  "apiKeyHash": "48d8477b74b34e6ed6a0e5967c3404690a7a60f6b9d943d34a9098ea6ad02482",
+  "apiKeyFingerprint": "phx_…c624d5",
+  "runs": [
+    {
+      "run_id": "run_mxzu4vph",
+      "status": "RUNNING",
+      "strategy_version": "core3-v1",
+      "timeframe": "30m",
+      "requested_symbols": [
+        "BTCUSDT",
+        "ETHUSDT",
+        "SOLUSDT"
+      ],
+      "scanned_count": 0,
+      "confirmed_count": 0,
+      "rejected_count": 0,
+      "insufficient_count": 0,
+      "excluded_pairs": [],
+      "signal_ids": [],
+      "data_snapshot_id": "snap_mxzu4vph",
+      "clock_skew_ms": 0,
+      "started_at": "2026-12-23T07:52:39.557Z",
+      "finished_at": null,
+      "error_message": null
+    }
+  ],
+  "signals": [],
+  "audits": [],
+  "outbox": [],
+  "backtests": [],
+  "paper": {
+    "initial_capital_usdt": 10000,
+    "cash_usdt": 10000,
+    "equity_usdt": 10000,
+    "realized_pnl_usdt": 0,
+    "unrealized_pnl_usdt": 0,
+    "open_risk_usdt": 0,
+    "open_risk_pct": 0,
+    "positions": [],
+    "trades": []
+  },
+  "parity": [],
+  "governance": [
+    {
+      "id": "gov_macd_params",
+      "title_ar": "إثبات إعدادات MACD (120/180/40) من كود n8n القديم",
+      "title_en": "Prove MACD (120/180/40) parameters from legacy code",
+      "description_ar": "تم تثبيت القيمة كمرجع أولي في core3-v1 بنمط HISTOGRAM لحين إرفاق لقطة كود العقدة الأصلية وإثبات التطابق الكامل.",
+      "resolved": true,
+      "proof_note": "مؤكّد مبدئياً في قائمة الصفحة 8 — يُحفظ كمرجع أولي قابل للمراجعة في شاشة المقارنة.",
+      "category": "STRATEGY",
+      "updated_at": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "id": "gov_buy_math",
+      "title_ar": "تعريف BUY رياضياً لكل محرك في النواة والدعم",
+      "title_en": "Define BUY mathematically per core and support engine",
+      "description_ar": "كل محرك يرجع إحدى الحالات الأربع: BUY أو SELL أو NEUTRAL أو UNKNOWN، وتعذّر الحساب لا يُحتسب كموافقة.",
+      "resolved": true,
+      "proof_note": "موثّق داخل server/phoenix/indicators.ts كدوال حتمية بدون عشوائية.",
+      "category": "STRATEGY",
+      "updated_at": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "id": "gov_ema_recency",
+      "title_ar": "عدد الشموع التي يبقى فيها تقاطع EMA9 و EMA21 حديثاً",
+      "title_en": "Recent EMA9/EMA21 crossover recency window (N candles)",
+      "description_ar": "تحديد نافذة التقاطع الحديث (الافتراضي: 5 شموع مغلقة على إطار 30m) بدون تغيير دون إثبات اختبار تاريخي.",
+      "resolved": true,
+      "proof_note": "مضبوط افتراضياً عند 5 شموع مع قابلية المقارنة في معمل الاختبار التاريخي.",
+      "category": "STRATEGY",
+      "updated_at": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "id": "gov_support_boundaries",
+      "title_ar": "حدود المحركات الداعمة ومنع العد المزدوج",
+      "title_en": "Support engine boundaries & anti-double-counting",
+      "description_ar": "دمج RSI و Stochastic كمحرك واحد من أصل 5 محركات داعمة لضمان عدم تضخيم درجة الإشارة.",
+      "resolved": true,
+      "proof_note": "تم دمج RSI + Stochastic في محرك واحد داخل evaluateCore3V1AtIndex.",
+      "category": "STRATEGY",
+      "updated_at": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "id": "gov_a_plus_rule",
+      "title_ar": "إشارة +: التصنيف A يشمل Price Action دائماً (A+)",
+      "title_en": "Plus grade deterministic rule for Grade A",
+      "description_ar": "التثبيت الحتمي لما إذا كان تحقيق المحركات الخمسة مع Price Action إيجابي يبقى مصنفاً A+.",
+      "resolved": true,
+      "proof_note": "مفعّل بقاعدة KEEP_A_PLUS الحتمية وقابل للمراجعة في الإعدادات.",
+      "category": "CONTRACT",
+      "updated_at": "2026-12-23T00:00:00.000Z"
+    },
+    {
+      "id": "gov_risk_limits",
+      "title_ar": "قيم حدود المخاطرة والتعرض للمحفظة الافتراضية",
+      "title_en": "Finalize risk and exposure limits",
+      "description_ar": "البند الوحيد غير المحسوم في الصفحة 8 من المخطط المرجعي: يجب تأكيد نسب المخاطرة لكل صفقة وإجمالي التعرض والحد الأقصى لعملة واحدة بعد نتائج الاختبار التاريخي.",
+      "resolved": false,
+      "proof_note": "بانتظار مراجعة نتائج Out-of-Sample قبل الاعتماد النهائي.",
+      "category": "RISK",
+      "updated_at": "2026-12-23T00:00:00.000Z"
+    }
+  ]
+}
